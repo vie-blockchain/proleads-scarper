@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProLeads Scraper | B2B Tool</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .blur-text { filter: blur(6px); user-select: none; }
+        .gradient-bg { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
+        .loader { border: 4px solid #f3f3f3; border-top: 4px solid #3b82f6; border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .hidden { display: none; }
+    </style>
+</head>
+<body class="gradient-bg text-white font-sans min-h-screen">
+
+    <div id="loginSection" class="min-h-screen flex items-center justify-center px-4">
+        <div class="bg-gray-800 p-10 rounded-3xl border border-gray-700 shadow-2xl w-full max-w-md text-center">
+            <h1 class="text-3xl font-bold text-blue-400 mb-6">PROLEADS LOGIN</h1>
+            <input type="text" id="userIn" placeholder="Email or Phone Number" class="w-full p-4 rounded-xl bg-gray-900 border border-gray-600 text-white mb-4 outline-none focus:ring-2 focus:ring-blue-500">
+            <button onclick="accessDashboard()" class="w-full bg-blue-600 py-4 rounded-xl font-bold hover:bg-blue-700 transition shadow-lg text-lg">Enter Dashboard</button>
+        </div>
+    </div>
+
+    <div id="mainDashboard" class="hidden">
+        <nav class="p-6 flex justify-between items-center border-b border-gray-700">
+            <h1 class="text-2xl font-bold tracking-tighter text-blue-400 uppercase">ProLeads <span class="text-white">Scraper</span></h1>
+            <button onclick="location.reload()" class="text-gray-400 hover:text-white font-medium">Logout</button>
+        </nav>
+
+        <header class="max-w-4xl mx-auto text-center mt-20 px-4">
+            <h2 class="text-5xl font-extrabold mb-6 leading-tight">Find Any Business Lead <br><span class="text-blue-500 underline decoration-blue-800">In Seconds.</span></h2>
+            <div class="relative max-w-2xl mx-auto">
+                <input type="text" id="keywordInput" placeholder="e.g. Restaurants in Dubai..." class="w-full p-5 rounded-2xl bg-gray-800 border border-gray-600 text-white outline-none focus:ring-2 focus:ring-blue-500 shadow-2xl">
+                <button onclick="searchLeads()" class="absolute right-3 top-3 bg-blue-600 px-6 py-2 rounded-xl font-bold hover:bg-blue-700 transition">Search</button>
+            </div>
+
+            <div id="loading" class="hidden mt-8 flex justify-center items-center gap-4">
+                <div class="loader"></div>
+                <p class="text-blue-400 font-bold animate-pulse">Scanning Live Google Data...</p>
+            </div>
+        </header>
+
+        <section id="resultsSection" class="hidden max-w-6xl mx-auto mt-16 px-4">
+            <div class="bg-gray-800 rounded-3xl border border-gray-700 overflow-hidden shadow-2xl">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-900 text-gray-400 uppercase text-xs font-bold tracking-widest">
+                        <tr>
+                            <th class="p-5">Business Name</th>
+                            <th class="p-5">Contact No.</th>
+                            <th class="p-5">Email Address</th>
+                            <th class="p-5">Rating</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTableBody" class="divide-y divide-gray-700"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="max-w-6xl mx-auto mt-24 px-4 pb-20">
+            <h3 class="text-center text-3xl font-bold mb-12">Upgrade to Unlock Full Details</h3>
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <div class="bg-gray-800 p-8 rounded-3xl border border-gray-700 hover:border-blue-500 transition-all">
+                    <h4 class="text-xl font-bold mb-2 text-blue-400">Starter Pack</h4>
+                    <div class="text-4xl font-black mb-6">$15 <span class="text-sm font-normal text-gray-500">/one-time</span></div>
+                    <ul class="text-gray-400 space-y-3 mb-8 text-sm">
+                        <li>✅ 100 Targeted Leads</li>
+                        <li>✅ Verified Emails (Blurred)</li>
+                        <li>✅ Excel Download (.xlsx)</li>
+                    </ul>
+                    <button onclick="pay(15)" class="w-full py-3 rounded-xl border-2 border-blue-500 text-blue-500 font-bold hover:bg-blue-500 hover:text-white transition">Choose Starter</button>
+                </div>
+
+                <div class="bg-blue-600 p-8 rounded-3xl border-4 border-blue-400 transform scale-105 shadow-2xl">
+                    <span class="bg-white text-blue-600 text-[10px] font-black px-3 py-1 rounded-full uppercase">Most Popular</span>
+                    <h4 class="text-xl font-bold mt-4 mb-2">Value Pack</h4>
+                    <div class="text-4xl font-black mb-6">$49 <span class="text-sm font-normal text-blue-100">/one-time</span></div>
+                    <ul class="text-blue-100 space-y-3 mb-8 text-sm font-medium">
+                        <li>✅ 500 Targeted Leads</li>
+                        <li>✅ Emails & Phone Numbers</li>
+                        <li>✅ Priority Support</li>
+                    </ul>
+                    <button onclick="pay(49)" class="w-full py-3 rounded-xl bg-white text-blue-600 font-black hover:bg-gray-100 transition shadow-lg">Unlock Now</button>
+                </div>
+
+                <div class="bg-gray-800 p-8 rounded-3xl border border-gray-700 hover:border-blue-500 transition-all">
+                    <h4 class="text-xl font-bold mb-2 text-blue-400">Agency Unlimited</h4>
+                    <div class="text-4xl font-black mb-6">$99 <span class="text-sm font-normal text-gray-500">/monthly</span></div>
+                    <ul class="text-gray-400 space-y-3 mb-8 text-sm">
+                        <li>✅ Unlimited Global Leads</li>
+                        <li>✅ Bulk Export API Access</li>
+                        <li>✅ 24/7 Dedicated Support</li>
+                    </ul>
+                    <button onclick="pay(99)" class="w-full py-3 rounded-xl border-2 border-blue-500 text-blue-500 font-bold hover:bg-blue-500 hover:text-white transition">Go Unlimited</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+    // LOGIN LOGIC
+    function accessDashboard() {
+        const input = document.getElementById('userIn').value;
+        if(!input) return alert("Bhai, Email ya Phone toh dalo!");
+        document.getElementById('loginSection').classList.add('hidden');
+        document.getElementById('mainDashboard').classList.remove('hidden');
+    }
+
+    // SEARCH LOGIC
+    async function searchLeads() {
+        const keyword = document.getElementById('keywordInput').value;
+        const loading = document.getElementById('loading');
+        const tableBody = document.getElementById('resultsTableBody');
+        const section = document.getElementById('resultsSection');
+
+        if(!keyword) return alert("Bhai, search keyword toh dalo!");
+
+        loading.classList.remove('hidden');
+        section.classList.add('hidden');
+
+        try {
+            const response = await fetch('/search', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ keyword: keyword })
+            });
+            const leads = await response.json();
+            
+            tableBody.innerHTML = ""; 
+            leads.forEach(lead => {
+                tableBody.innerHTML += `
+                    <tr class="hover:bg-gray-700/50 transition">
+                        <td class="p-5 font-bold text-blue-400">${lead.name}</td>
+                        <td class="p-5 text-gray-300 font-mono">${lead.phone}</td>
+                        <td class="p-5"><span class="blur-text text-xs text-blue-500 font-medium tracking-tight">admin@company.com</span></td>
+                        <td class="p-5 text-yellow-400 font-bold">${lead.rating} ⭐</td>
+                    </tr>
+                `;
+            });
+            
+            loading.classList.add('hidden');
+            section.classList.remove('hidden');
+        } catch (err) {
+            loading.classList.add('hidden');
+            alert("Error: " + err);
+        }
+    }
+
+    // PAYPAL PAYMENT LOGIC
+    function pay(price) {
+        const myPaypalLink = "https://www.paypal.com/paypalme/vieproleadsscarper"; 
+        
+        // Link click hote hi user seedha amount page par jayega
+        window.open(`${myPaypalLink}/${price}`, '_blank');
+        
+        alert("Bhai, Payment success hone ke baad transaction ka screenshot humein bhej dena. Hum turant data unlock kar denge!");
+    }
+    </script>
+</body>
+</html>

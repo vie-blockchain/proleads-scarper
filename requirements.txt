@@ -1,0 +1,7 @@
+flask
+pandas
+openpyxl
+gunicorn
+requests
+beautifulsoup4
+google-search-results
